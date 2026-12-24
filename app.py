@@ -6,7 +6,7 @@ st.set_page_config(page_title="InsightIQ Dashboard", layout="wide")
 st.title("InsightIQ: Sales Analytics Prototype (Week 1)")
 
 # Load dataset
-df = pd.read_csv("data/sales_data.csv", encoding="latin1")
+df = pd.read_csv("sales_data.csv", encoding="latin1")
 df["Order Date"] = pd.to_datetime(df["Order Date"])
 
 # KPI Row

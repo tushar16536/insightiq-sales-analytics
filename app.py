@@ -7,7 +7,10 @@ st.title("InsightIQ: Sales Analytics Prototype (Week 1)")
 
 # Load dataset
 df = pd.read_csv("sales_data.csv", encoding="latin1")
-df["Order Date"] = pd.to_datetime(df["Order Date"])
+df["Order Date"] = pd.to_datetime(
+    df["Order Date"], format="mixed", dayfirst=True, errors="coerce"
+)
+df = df.dropna(subset=["Order Date"])
 
 # KPI Row
 col1, col2, col3 = st.columns(3)
@@ -19,7 +22,7 @@ st.divider()
 
 # Chart 1: Monthly Sales Trend
 st.subheader("Monthly Sales Trend")
-monthly_sales = df.set_index("Order Date").resample("M")["Sales"].sum()
+monthly_sales = df.set_index("Order Date").resample("ME")["Sales"].sum()
 fig1, ax1 = plt.subplots(figsize=(10, 4))
 ax1.plot(monthly_sales.index, monthly_sales.values, marker="o")
 ax1.set_ylabel("Sales")
